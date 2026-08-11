@@ -223,10 +223,19 @@ td.n{font-family:'Roboto Mono',monospace;font-size:13px;color:#fff;white-space:n
   /* la navegación de presentación no aplica cuando se scrollea */
   .arrow,#nav,#count{display:none}
 
-  #lb .in{padding:18px}
-  #lb .media video{height:auto;width:100%;max-height:64vh}
-  #lb h3{font-size:26px}
-  #close{top:12px;right:12px}
+  /* La capa de detalle se apila y se scrollea. En horizontal el vídeo se comía
+     el ancho y el texto quedaba en una columna de una palabra por línea. */
+  #lb.on{display:block;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  #lb .in{display:block;max-width:none;margin:0;padding:58px 20px 44px}
+  #lb .media{display:flex;justify-content:center;margin-bottom:24px;border:none}
+  #lb .media video{height:auto;width:auto;max-width:100%;max-height:56vh;
+    aspect-ratio:9/16;border:1px solid var(--line)}
+  #lb .txt{max-width:none}
+  #lb .k{margin-bottom:12px}
+  #lb h3{font-size:28px;margin-bottom:18px}
+  #lb .body{font-size:15.5px;line-height:1.7}
+  #lb .cp{width:100%;justify-content:center}
+  #close{position:fixed;top:10px;right:10px;background:rgba(0,0,0,.72);z-index:120}
 }
 </style></head>
 <body>
